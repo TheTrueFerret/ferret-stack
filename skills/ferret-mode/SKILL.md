@@ -101,8 +101,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 Work through the rounds on your own. Before **Opening a PR**, stop and ask once.
 
 1. Show it. The app runs in the preview pane (t3.md, Live preview), the screenshots are in the reply, and one line per round says what changed.
-2. Ask with `AskUserQuestion` (t3.md, Other tools). Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
-3. "Ship it" runs **Opening a PR**. A change request reruns the playbook from its build step with the answer in the brief, then asks again. It is not a new task.
+2. Ask in plain text as the last lines of the reply, then end your turn. Never use `AskUserQuestion` or another question tool here. In T3 its dialog covers the chat before the user can try the app in the preview pane. Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
+3. The user's next message is the answer. "Ship it" runs **Opening a PR**. A change request reruns the playbook from its build step with the answer in the brief, then asks again. It is not a new task.
 
 **Never Block on the Human** forbids asking before reversible work. This loop asks after it, with the result in front of the user. Still never ask "should I do X?".
 
