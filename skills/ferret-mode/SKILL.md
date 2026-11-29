@@ -35,7 +35,8 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → reread your diff and delete what the change does not need, per the Laziness Protocol. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → drive it as a user would: T3's `preview_*` browser tools or Playwright for UI, the shell or `tmux` for CLIs and TUIs (t3.md, Other tools).
+- Shipping UI / IDE / CLI → drive it as a user would: T3's `preview_*` browser tools or Playwright for UI, the shell or `tmux` for CLIs and TUIs (t3.md, Other tools). A project with an app that opens in a browser → run it on localhost and show it in T3's preview pane, per t3.md, Live preview.
+- About to run **Opening a PR** → run the **Feedback loop** below first.
 - Changed anything a person sees (a page, a component, styling, on-screen text) → before you report, take screenshots of every screen or state you touched, at desktop and at phone width, plus any dialog, empty state, or error you changed. Embed each in the reply as `![what it shows](/absolute/path.png)`, with one line saying what it shows. If you cannot get one (it needs a sign-in you lack, or the app will not run), say so plainly and say what you did instead, such as a throwaway preview page with made-up data. Delete throwaway pages before committing.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -94,6 +95,18 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
+
+## Feedback loop
+
+Work through the rounds on your own. Before **Opening a PR**, stop and ask once.
+
+1. Show it. The app runs in the preview pane (t3.md, Live preview), the screenshots are in the reply, and one line per round says what changed.
+2. Ask with `AskUserQuestion` (t3.md, Other tools). Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
+3. "Ship it" runs **Opening a PR**. A change request reruns the playbook from its build step with the answer in the brief, then asks again. It is not a new task.
+
+**Never Block on the Human** forbids asking before reversible work. This loop asks after it, with the result in front of the user. Still never ask "should I do X?".
+
+Skip the ask in an unattended run (a session override, or the Autonomous run and Autopilot playbooks) and as a child (worker.md). Then end the report with the questions you would have asked, and keep going.
 
 ## Subagents
 
