@@ -13,9 +13,9 @@ git clone https://github.com/TheTrueFerret/ferret-stack.git ~/coding-projects/fe
 ~/coding-projects/ferret-stack/scripts/install.sh --default
 ```
 
-`scripts/install.sh` symlinks every skill into `~/.claude/skills` and `~/.codex/skills`, and the two agents into `~/.claude/agents`. Editing the repo updates every agent at once.
+`scripts/install.sh` symlinks every skill into `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`, and the two agents into `~/.claude/agents`. Editing the repo updates every agent at once.
 
-`scripts/install.sh --default` also makes ferret mode the default for work: it adds a marked block to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, so a request to change something runs through `ferret-mode` without typing it, while questions and chat are answered normally. `scripts/install.sh --uninstall` removes the links and that block.
+`scripts/install.sh --default` also makes ferret mode the default for work: it adds a marked block to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.gemini/GEMINI.md`, so a request to change something runs through `ferret-mode` without typing it, while questions and chat are answered normally. `scripts/install.sh --uninstall` removes the links and that block.
 
 ## get started
 
@@ -36,6 +36,7 @@ The other skills are situational, and the mode skill uses them for you as needed
 - Panels and parallel attempts each get their own worktree (`isolation: "worktree"`).
 - Work that should come back later or run on a schedule uses `schedule_task`. Waiting on a PR uses `watch_pull_request`.
 - UI is proven with T3's `preview_*` browser tools or Playwright, and CLIs in the shell or `tmux`.
+- A browser app runs on localhost in T3's preview pane, which you can open from any device that reaches T3. Before a PR opens, the agent asks for your feedback there and waits for your go.
 - `python3 scripts/check-no-cursor.py` fails if a Cursor name or mechanic creeps back in.
 
 ## usage

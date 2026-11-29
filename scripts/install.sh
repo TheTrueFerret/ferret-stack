@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Links the Ferret Stack into Claude Code and Codex.
-#   skills/*      -> ~/.claude/skills/<name> and ~/.codex/skills/<name>
+# Links the Ferret Stack into Claude Code, Codex, and Antigravity.
+#   skills/*      -> ~/.claude/skills/<name>, ~/.codex/skills/<name>, and ~/.gemini/config/skills/<name>
 #   agents/*.md   -> ~/.claude/agents/<name>.md
 # On Windows (Git Bash), where symlinks need admin rights, skills become directory
 # junctions and agents become copies. Run it again after a pull to refresh the copies.
 # Usage: scripts/install.sh              install links (safe to run again)
 #        scripts/install.sh --default    also make ferret-mode the default for work tasks,
-#                                        via a marked block in ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
+#                                        via a marked block in ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md,
+#                                        and ~/.gemini/GEMINI.md
 #        scripts/install.sh --uninstall  remove this repo's links and the default block
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -79,11 +80,12 @@ set_default() { # set_default <instructions file> <skill file>
   rm -f "$tmp"
 }
 
-for dir in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.claude/agents"; do prune "$dir"; done
+for dir in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.gemini/config/skills" "$HOME/.claude/agents"; do prune "$dir"; done
 for skill in "$repo"/skills/*/; do
   name="$(basename "$skill")"
   link "${skill%/}" "$HOME/.claude/skills/$name"
   link "${skill%/}" "$HOME/.codex/skills/$name"
+  link "${skill%/}" "$HOME/.gemini/config/skills/$name"
 done
 for agent in "$repo"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
@@ -91,4 +93,5 @@ done
 if [[ "$mode" == "--default" || "$mode" == "--uninstall" ]]; then
   set_default "$HOME/.claude/CLAUDE.md" "$(native "$HOME/.claude/skills/ferret-mode/SKILL.md")"
   set_default "$HOME/.codex/AGENTS.md" "$(native "$HOME/.codex/skills/ferret-mode/SKILL.md")"
+  set_default "$HOME/.gemini/GEMINI.md" "$(native "$HOME/.gemini/config/skills/ferret-mode/SKILL.md")"
 fi
