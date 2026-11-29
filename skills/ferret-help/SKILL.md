@@ -39,7 +39,7 @@ When the models file is missing and it matters, ask whether the user wants to pi
 2. Run [`/setup-ferret-stack`](../setup-ferret-stack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes `~/.config/ferret-stack/models.md`. A thread reads the file before its first spawn. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/ferret-mode`, a goal, and a check that can pass or fail.
 
-Installing changes nothing until the user invokes a skill. Only `/setup-ferret-stack` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+Installing changes nothing until the user invokes a skill. Only `/setup-ferret-stack` and `/council` load from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. Ferret Stack spends extra tokens on subagents and review panels. Rerun `/setup-ferret-stack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/ferret-mode` for work that needs rigor.
 
@@ -73,6 +73,7 @@ The default answer is `/ferret-mode`, which runs most of the others when its ste
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 | Run parallel checks over slices, or race workers, each in its own worktree | [`/swarm`](../swarm/SKILL.md) |
 | Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
+| Have three models from three vendors review the work, then revise until they're satisfied | [`/council`](../council/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
@@ -100,6 +101,7 @@ Close calls:
 - `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.
 - `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.
 - `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
+- `/interrogate` keeps only findings a run proves, and reports them without fixing. `/council` takes each member's judgment, fixes what you agree with, and reviews again until all three are satisfied.
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
 
@@ -134,7 +136,7 @@ Principles are one-rule skills that `/ferret-mode` reads and cites in its replie
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | A thread reads the models file before its first spawn. Start a new thread, or tell this one to read the file again. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | Only `/setup-ferret-stack` loads from the user's words. The others load when the user types them or when `/ferret-mode` runs them, and it doesn't run every skill. |
+| A skill didn't load on its own | Only `/setup-ferret-stack` and `/council` load from the user's words. The others load when the user types them or when `/ferret-mode` runs them, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own worktree, with `isolation: "worktree"` on `delegate_task`. |
 | An overnight run moved but finished nothing | An unattended run needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
