@@ -35,7 +35,7 @@ When the models file is missing and it matters, ask whether the user wants to pi
 
 ## Get set up
 
-1. Run `scripts/install.sh` from the Ferret Stack repo. It links every skill into `~/.claude/skills` and `~/.codex/skills`, and the agents into `~/.claude/agents`.
+1. Run `scripts/install.sh` from the Ferret Stack repo. It links every skill into `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`, and the agents into `~/.claude/agents`.
 2. Run [`/setup-ferret-stack`](../setup-ferret-stack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes `~/.config/ferret-stack/models.md`. A thread reads the file before its first spawn. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/ferret-mode`, a goal, and a check that can pass or fail.
 
