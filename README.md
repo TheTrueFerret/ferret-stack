@@ -120,6 +120,7 @@ the full rules and playbooks live in [`skills/ferret-mode/SKILL.md`](./skills/fe
 |---|---|
 | [`/ferret-mode`](./skills/ferret-mode/SKILL.md) | default entry point for any non-trivial task. |
 | [`/ferret-help`](./skills/ferret-help/SKILL.md) | you're new to the Ferret Stack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/ferret-help`. |
+| [`/ferret-skills`](./skills/ferret-skills/SKILL.md) | you want the full list of skills in the stack, each with what it's for, read straight from the skill files. add a word to filter, as in `/ferret-skills review`. |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `/in-your-own-words`. |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/sharpen`. |
 | [`/how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
