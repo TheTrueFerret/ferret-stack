@@ -34,7 +34,7 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → reread your diff and delete what the change does not need, per the Laziness Protocol. Before review → **no-comments**.
+- Before commit → reread your diff and delete what the change does not need, per the Laziness Protocol. Cut the comments `scripts/open-pr.sh` lists unless they state a constraint the code cannot show.
 - Shipping UI / IDE / CLI → drive it as a user would: T3's `preview_*` browser tools or Playwright for UI, the shell or `tmux` for CLIs and TUIs (t3.md, Other tools). A project with an app that opens in a browser → run it on localhost and show it in T3's preview pane, per t3.md, Live preview.
 - About to run **Opening a PR** → run the **Feedback loop** below first.
 - Changed anything a person sees (a page, a component, styling, on-screen text) → before you report, take screenshots of every screen or state you touched, at desktop and at phone width, plus any dialog, empty state, or error you changed. Embed each in the reply as `![what it shows](/absolute/path.png)`, with one line saying what it shows. If you cannot get one (it needs a sign-in you lack, or the app will not run), say so plainly and say what you did instead, such as a throwaway preview page with made-up data. Delete throwaway pages before committing.
