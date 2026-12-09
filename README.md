@@ -210,7 +210,7 @@ help:              /ferret-help which skill should i use to review this branch?
 
 [`/ferret-mode`](./skills/ferret-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-a [`ferret-agent`](./agents/ferret-agent.md) is the wrapper for delegates started during a run. in T3 it is a `delegate_task` whose brief opens by reading `worker.md`, then `ferret-mode` in full, including its inline principles index, before doing any work. a plain worker skips that read and drifts. do not start a `ferret-agent` to run the playbook itself.
+a [`ferret-agent`](./agents/ferret-agent.md) is the wrapper for a delegate that writes code for a PR or runs a playbook. in T3 it is a `delegate_task` whose brief opens by reading `worker.md`, then `ferret-mode` in full, including its inline principles index, before doing any work. helpers that only read, research, or verify get a plain brief. the run delegates only when it pays, and does small work itself. do not start a `ferret-agent` to run the playbook itself.
 
 [Comment Sicko](./agents/comment-sicko.md) is a read-only comment reviewer. usually invoke it through [`/no-comments`](./skills/no-comments/SKILL.md), not directly.
 

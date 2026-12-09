@@ -51,7 +51,7 @@ Other tools can read the skills, because they use the Agent Skills format. But m
 
 `/ferret-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-ferret-mode.md) has examples.
 
-Typing `/ferret-mode` loads the skill for the task it starts. It fades as the chat moves on, so start each new task with `/ferret-mode`. Mid-chat, "new task" makes the mode match a fresh playbook. `/ferret-mode` already uses `ferret-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, start it with `delegate_task` and the two `ferret-agent` lines from [`t3.md`](../ferret-mode/t3.md).
+Typing `/ferret-mode` loads the skill for the task it starts. It fades as the chat moves on, so start each new task with `/ferret-mode`. Mid-chat, "new task" makes the mode match a fresh playbook. `/ferret-mode` uses `ferret-agent` for subagents that write code for a PR or run a playbook. To get the same style from a subagent of your own, start it with `delegate_task` and the two `ferret-agent` lines from [`t3.md`](../ferret-mode/t3.md).
 
 ## Pick a skill
 

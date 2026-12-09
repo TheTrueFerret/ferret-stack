@@ -11,7 +11,7 @@
    5. Do it when they're not looking.
    6. Do it concurrently.
    7. Do it cheaper.
-3. Plan the fix from the trace. Delegate implementation to a subagent using your configured perf-issue model (default `claudeAgent/claude-opus-5-5 effort=xhigh`). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Measure each attempt before trying the next.
+3. Plan the fix from the trace. Measure each attempt before trying the next.
 4. Capture a post-fix trace and compare the artifacts (JSON to sqlite, diff).
 5. Run **Opening a PR**, with the measurement in the PR.
 

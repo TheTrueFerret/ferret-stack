@@ -15,7 +15,7 @@ Call `orchestrator_capabilities` (a `t3-code` MCP tool, which may need loading f
 
 ### 2. Load current state
 
-The default role-to-model mapping is the file shape shown in step 5 below. If `~/.config/ferret-stack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5 is from a retired role. Drop it, and tell the user.
+The default role-to-model mapping is the file shape shown in step 5 below. If `~/.config/ferret-stack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5 is from a retired role. Drop it, and tell the user. The one exception is the old code roles: `feature, refactoring`, `bug-fix`, `perf-issue`, and `hillclimb` are now one `code` role, which takes the `feature, refactoring` value. Tell the user if the others held a different value.
 
 A file marked `# defaults: t3-1` may still hold defaults that have since changed. In such a file, replace a role's value with the step 5 default when it matches the old default below in model or list, whatever its effort, and tell the user which roles you replaced. Every other value is a choice, so keep it.
 
@@ -40,18 +40,15 @@ Every real target written must be in the detected set, on an enabled provider, w
 
 ### 5. Write the file
 
-Create `~/.config/ferret-stack/` if needed, and write `models.md` with the comment lines, the `# defaults: t3-2` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels ferret-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Create `~/.config/ferret-stack/` if needed, and write `models.md` with the comment lines, the `# defaults: t3-3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the labels in t3.md's Models table. Overwrite the whole file so re-runs stay idempotent. Shape:
 
 ```
 # Ferret Stack model configuration for T3 Code. One line per role. Delete a line to fall back to the skill default.
 # A value is <providerInstanceId>/<model id> <option id>=<value>, or a comma-separated list of them.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit `target` in delegate_task). Alias entries in a panel list still count toward its fan-out.
-# defaults: t3-2
+# defaults: t3-3
 # budget: large (xhigh)
-feature, refactoring: claudeAgent/claude-opus-5-5 effort=xhigh
-bug-fix: claudeAgent/claude-opus-5-5 effort=xhigh
-perf-issue: claudeAgent/claude-opus-5-5 effort=xhigh
-hillclimb: claudeAgent/claude-opus-5-5 effort=xhigh
+code: claudeAgent/claude-opus-5-5 effort=xhigh
 judgment and prose: antigravity/gemini-4-neon thought_level=xhigh
 mechanical edits: claudeAgent/claude-sonnet-5-5 effort=medium
 arena runners: claudeAgent/claude-opus-5-5 effort=high, codex/gpt-6-luna reasoningEffort=high, antigravity/gemini-4-neon thought_level=xhigh
