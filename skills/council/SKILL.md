@@ -11,7 +11,7 @@ Before the first round, address outstanding PR comments, fix known issues, and r
 
 ## Members
 
-Seat one strong model from each of three vendors. Members the user names win, at high reasoning effort unless they name one. Otherwise use the `interrogate reviewers` line in `~/.config/ferret-stack/models.md`, or the review panel defaults in [ferret-mode](../ferret-mode/SKILL.md) (Subagents) when the file has no such line, each at the level it lists. An `inherit-parent` or `auto` entry is your own model and vendor. Never seat two models from one vendor (t3.md, Models). Call `orchestrator_capabilities` once per thread before the first round.
+Seat one strong model from each of three vendors. Members the user names win, at high reasoning effort unless they name one. Otherwise use the `interrogate reviewers` line in `~/.config/ferret-stack/models.md`, or the default runners in step 3 of the [arena](../arena/SKILL.md) skill when the file has no such line, each at the level it lists. An `inherit-parent` or `auto` entry is your own model and vendor. Never seat two models from one vendor (t3.md, Models). Call `orchestrator_capabilities` once per thread before the first round.
 
 Never substitute another model for a member the user named. A seat from the models file or the defaults may take t3.md's same-family fallback, which keeps its vendor. If a seat fails to start, retry it once with a new `clientRequestId`. If it still fails, a named member is unavailable, or a vendor is unreachable, go on with the members you have, as long as two vendors remain. Otherwise stop. Either way, tell the user which member is missing and why, and put `not run` in its row for each round it missed.
 

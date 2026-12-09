@@ -104,23 +104,17 @@ Each entry names when it applies. Open its leaf when the principle bears on a ha
 
 ## Subagents
 
-**Start every subagent you spawn directly inside a playbook step as a `ferret-agent`.** In T3 that is a `delegate_task` whose `task` opens with the two `ferret-agent` lines in t3.md (worker.md, then this file and t3.md in full). The chat that receives `/ferret-mode` runs the playbook itself. Routed workflow skills (`arena`, `interrogate`, `swarm`) set their own brief. Respect it.
+Delegate when it pays: the work splits into independent pieces big enough to run at once, a review or design call needs another vendor's view, or something bulky (a long trace, a big log, many transcripts) would crowd your context. Otherwise do the work yourself, because a small or tightly coupled change is faster and cheaper done in one place. Code-coupled work (one feature, one migration) goes to one owner. A brief gives the goal, what done looks like, and file paths rather than pasted content.
 
-**Defaults for every `delegate_task` call.** `mode: "async"`, a `title`, a `role`, a fresh `clientRequestId`, file pointers not inlined context, and an explicit `target` per role, worktree children included. Call `orchestrator_capabilities` once per thread before the first one. `/setup-ferret-stack` writes `~/.config/ferret-stack/models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `target`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, trivial mechanical edits read `mechanical edits`, and verification reads `swarm workers`. If the file has no `# defaults: t3-2` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-ferret-stack`.
+A child that writes code for a PR or runs a playbook starts as a `ferret-agent`, so it works to this file's bar. Other children get a plain brief. t3.md shows both. Routed workflow skills (`arena`, `interrogate`, `swarm`) set their own briefs.
 
-- Code: `claudeAgent/claude-opus-5-5 effort=xhigh`.
-- Prose and judgment: `antigravity/gemini-4-neon thought_level=xhigh`.
-- Trivial mechanical edits: `claudeAgent/claude-sonnet-5-5 effort=medium`.
-- Verification and swarm workers: `antigravity/gemini-4-neon thought_level=high`.
-- Diverse review and design panels: one runner each on `claudeAgent/claude-opus-5-5 effort=high`, `codex/gpt-6-luna reasoningEffort=high`, and `antigravity/gemini-4-neon thought_level=xhigh`.
+Each child runs on its role's model (t3.md, Models), at the effort the job needs: the role's level for hard work, lower for routine work. No child runs above xhigh, and fast mode stays off unless the user asks. These two limits cap the spend.
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-ferret-stack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Fast mode stays off unless the user asks for it. Verification always runs on the `swarm workers` model. If `delegate_task` rejects a target, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest model of the same family that `orchestrator_capabilities` lists, then omit `target`. Say so.
+You own every child's work. Review its diff and write your own summary. A second opinion is the same prompt on another vendor's model.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
-
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+**Fresh children by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh child with the original brief, every later directive, and the prior child's report and branch. Resume an existing one only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
 ## Playbooks
 

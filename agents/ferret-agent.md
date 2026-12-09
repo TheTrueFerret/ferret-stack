@@ -1,6 +1,6 @@
 ---
 name: ferret-agent
-description: Delegate subagent for code-writing and helper tasks spawned during a `/ferret-mode` run. Use for delegates, not as the runner for `/ferret-mode` itself. Spawn a fresh `ferret-agent` for each new task, and resume one only in the strict cases that ferret-mode's Subagents section names. Reads the `ferret-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `general-purpose` skips that read and drifts. In T3 Code, start it with `delegate_task` instead, per ferret-mode's t3.md.
+description: Delegate subagent that writes code for a PR or runs a playbook during a `/ferret-mode` run. Not the runner for `/ferret-mode` itself. Spawn a fresh `ferret-agent` for each new task, and resume one only when the work needs state that lives in it: its checkout, its uncommitted changes, or a process it still runs. Reads the `ferret-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `general-purpose` skips that read and drifts. In T3 Code, start it with `delegate_task` instead, per ferret-mode's t3.md.
 model: opus
 ---
 
