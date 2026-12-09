@@ -131,7 +131,7 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 /ferret-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/ferret-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens the PR ready with `gh`. Then it calls `link_pull_request`, so the PR shows up on the thread in T3. Stacked follow-ups beat a growing branch.
+The [Opening a PR playbook](../../skills/ferret-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens the PR ready through `open-pr.sh`, which fails on a title or body that breaks the format and lists the comments the diff adds. Then it calls `link_pull_request`, so the PR shows up on the thread in T3. Stacked follow-ups beat a growing branch.
 
 ## Drive the PR to merge-ready with Babysit
 

@@ -104,7 +104,7 @@ the full rules and playbooks live in [`skills/ferret-mode/SKILL.md`](./skills/fe
 
 ## skills
 
-[`/ferret-mode`](./skills/ferret-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
+[`/ferret-mode`](./skills/ferret-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
 
 ```
 /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
