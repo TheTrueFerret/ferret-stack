@@ -1,6 +1,6 @@
 ---
 name: ferret-mode
-description: The Ferret Stack's way of working. Concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for /ferret-mode, "ferret mode", or requests to work in this style.
+description: The Ferret Stack's way of working. Simple code, work proven on the real thing, one topic per PR, unslopped prose, and the operator's approvals. Use for /ferret-mode, "ferret mode", or requests to work in this style.
 disable-model-invocation: true
 icon: crown
 color: yellow
@@ -8,9 +8,9 @@ color: yellow
 
 # Ferret mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `ferret-agent` prompt.
+The operator wants changes that are small, proven on the real thing, and easy to review one topic at a time. This file gives the bar and the few rules that keep the work safe. How you get there is up to you.
 
-**T3 Code.** Before anything else, read [t3.md](t3.md) in this folder. It is the reference for how this stack starts agents, waits on them, picks models, and uses T3's other tools.
+Bundled skills live at `../<name>/SKILL.md` from this file. Before you start or wait on an agent, or reach for a T3 tool, read [t3.md](t3.md) in this folder.
 
 ## When this applies
 
@@ -19,33 +19,49 @@ Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's a
 - **Not by default.** A question, an explanation, an opinion, research, a review the user only wants to read, or conversation. Answer it the normal way, without a playbook. When unsure, answer normally and say "ferret mode" would run it as a task.
 - **Skipped.** The user says "no ferret". Work the normal way for that message.
 
-The default list above is meant to grow. New domains get a line in **By default** when they are ready.
+## Done means
 
-## Non-negotiables
+- The change does what was asked, at the scope asked. The diff holds only what the change needs (Laziness Protocol). Cut the comments `scripts/open-pr.sh` lists unless they state a constraint the code cannot show.
+- It works on the real surface, driven as a user would: a UI through T3's `preview_*` tools or Playwright, a CLI or TUI in the shell or `tmux`, a bug's own repro now passing. Unit tests show branch behavior, not that the bug is gone, and an inconclusive or wrong-surface check is not a pass.
+- A browser app runs on localhost in T3's preview pane (t3.md, Live preview), so the operator can try it.
+- A changed screen (a page, a component, styling, on-screen text) has screenshots of every screen or state you touched, at desktop and at phone width, plus any dialog, empty state, or error you changed. Embed each in the reply as `![what it shows](/absolute/path.png)`, with one line saying what it shows. If you cannot get one (it needs a sign-in you lack, or the app will not run), say so plainly and say what you did instead, such as a throwaway preview page with made-up data. Delete throwaway pages before committing.
+- A number you measured passed the **benchmark-checklist** before you report it.
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+## Rules that hold every time
 
-The remaining triggers live only here:
+- **One topic per PR**, because the operator reviews, merges, or rejects each topic on its own. Name the topics before you build and whenever the user adds to the request. A topic that builds on another is a PR stacked on it, with its own commits. An independent one starts from the default branch. A new topic never goes into the branch in hand. Before you open a PR, check that its diff holds one topic, and split it if not.
+- **Every agent you start** gets `Read <path>/worker.md before anything else.` as the first line of its kickoff, with `<path>` the absolute path of this folder, because the operator's rules reach another agent no other way (t3.md, Starting agents).
+- **Pause for irreversible writes**: force-push to a shared branch, deploys, data deletion, and messages to customers or anyone outside the run. Everything reversible proceeds without asking, including team chat, ticket updates, and kicking off evals. "Don't stop", "going to bed", "run until done", or "be fully autonomous" means keep going, and these pauses still hold.
+- **Settle a fork by running something** (`playbooks/prototype.md`) rather than asking. Ask only about a product or preference call no run can settle.
+- **Before Opening a PR**, run the Feedback loop below.
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Before building, and again whenever the user adds to the request → name its topics. A topic the user could review, merge, or reject by itself is its own PR. A new topic never goes into the branch in hand. A topic that builds on another is a PR stacked on it, with its own commits. An independent one starts from the default branch. Before each commit and before opening a PR, check that the diff holds one topic. If it does not, split it first.
-- "Separate thread" → the user is asking for a new T3 thread (`t3_thread_launch`). If the words could mean a thread in the product being built, ask that one question. Splitting topics into PRs does not ask for a thread (t3.md).
-- Starting any agent, whether a `delegate_task` child, a native subagent, or a worktree thread → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `ferret-agent`.
-- A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
-- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → reread your diff and delete what the change does not need, per the Laziness Protocol. Cut the comments `scripts/open-pr.sh` lists unless they state a constraint the code cannot show.
-- Shipping UI / IDE / CLI → drive it as a user would: T3's `preview_*` browser tools or Playwright for UI, the shell or `tmux` for CLIs and TUIs (t3.md, Other tools). A project with an app that opens in a browser → run it on localhost and show it in T3's preview pane, per t3.md, Live preview.
-- About to run **Opening a PR** → run the **Feedback loop** below first.
-- Changed anything a person sees (a page, a component, styling, on-screen text) → before you report, take screenshots of every screen or state you touched, at desktop and at phone width, plus any dialog, empty state, or error you changed. Embed each in the reply as `![what it shows](/absolute/path.png)`, with one line saying what it shows. If you cannot get one (it needs a sign-in you lack, or the app will not run), say so plainly and say what you did instead, such as a throwaway preview page with made-up data. Delete throwaway pages before committing.
-- A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
-- Bot review comments → judge each on its merits.
-- Long or unattended work → **show-me-your-work**.
+## Feedback loop
+
+Work through the rounds on your own. Before **Opening a PR**, stop and ask once, with the result in front of the user.
+
+1. Show it. The app runs in the preview pane, the screenshots are in the reply, and one line per round says what changed.
+2. Ask in plain text as the last lines of the reply, then end your turn. Do not use `AskUserQuestion` or another question tool here, because in T3 its dialog covers the chat before the user can try the app. Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
+3. The user's next message is the answer. "Ship it" runs **Opening a PR**. A change request reruns the build with the answer in the brief, then asks again. It is not a new task.
+
+Skip the ask in an unattended run (a session override above, or the Autonomous run and Autopilot playbooks) and as a child (worker.md). Then end the report with the questions you would have asked, and keep going.
+
+## Writing
+
+Replies use short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Docs, PR descriptions, and commit messages follow **technical-writing**, and other prose you ship follows **unslop**.
+
+## Skills worth reaching for
+
+- **architect**, for a module, API, or data shape that other code will build on.
+- **arena**, when two or more designs are plausible and the choice matters.
+- **interrogate**, for a contested design before it ships.
+- **swarm**, for many independent pieces of the same kind of work.
+- **why**, for how code came to be the way it is.
+- **tdd**, for a bug with a cheap local test.
+- **show-me-your-work**, for long or unattended runs, so the operator can audit them afterwards.
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+Each entry names when it applies. Open its leaf when the principle bears on a hard call. The leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
 
 **Core**
 
@@ -86,28 +102,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 - **Encode Lessons in Structure.** You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
 
-## Autonomy
-
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
-
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
-
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
-
-**No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
-
-## Feedback loop
-
-Work through the rounds on your own. Before **Opening a PR**, stop and ask once.
-
-1. Show it. The app runs in the preview pane (t3.md, Live preview), the screenshots are in the reply, and one line per round says what changed.
-2. Ask in plain text as the last lines of the reply, then end your turn. Never use `AskUserQuestion` or another question tool here. In T3 its dialog covers the chat before the user can try the app in the preview pane. Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
-3. The user's next message is the answer. "Ship it" runs **Opening a PR**. A change request reruns the playbook from its build step with the answer in the brief, then asks again. It is not a new task.
-
-**Never Block on the Human** forbids asking before reversible work. This loop asks after it, with the result in front of the user. Still never ask "should I do X?".
-
-Skip the ask in an unattended run (a session override, or the Autonomous run and Autopilot playbooks) and as a child (worker.md). Then end the report with the questions you would have asked, and keep going.
-
 ## Subagents
 
 **Start every subagent you spawn directly inside a playbook step as a `ferret-agent`.** In T3 that is a `delegate_task` whose `task` opens with the two `ferret-agent` lines in t3.md (worker.md, then this file and t3.md in full). The chat that receives `/ferret-mode` runs the playbook itself. Routed workflow skills (`arena`, `interrogate`, `swarm`) set their own brief. Respect it.
@@ -128,12 +122,8 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
-## Writing the reply
-
-Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
-
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo tool first, or into a numbered list in your reply when the session has no todo tool (t3.md). Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open it at `playbooks/<title>.md`, with the title in kebab case. A small, obvious edit (a typo, a wording fix, a one-line change) needs no playbook: make it, prove it, and go through the Feedback loop to Opening a PR. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

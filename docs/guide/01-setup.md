@@ -64,7 +64,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 
 In a Codex thread, type `$ferret-mode` instead. Every skill in this guide works the same way, with `$` in place of `/`.
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt. When a thread has no todo tool, the list shows up numbered in the reply instead, and the agent restates it with marks at each phase.
+The agent matches the prompt to a playbook, the Feature playbook here, and plans from its steps. Where a thread has a todo tool, the plan shows up there.
 
 The thread you type in is the lead. It plans, reads results, and talks to you. When a step needs a helper, the lead starts one with T3's `delegate_task`, and you see it appear as its own child thread. The lead doesn't sit and poll. When a helper finishes, its report arrives in the lead thread as a wake-up, and the lead picks up from there.
 
