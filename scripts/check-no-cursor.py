@@ -19,7 +19,7 @@ PATTERNS = [
     (r"\bcontrol-(ui|cli)\b|\bdeslop\b|cursor-team-kit", "cursor-team-kit skills"),
     (r"\.mdc\b|agent-transcripts|\bAutomations?\b|api2\.cursor", "Cursor files and automations"),
     (r"\bclaude-[a-z0-9-]+-(?:xhigh|high|medium|low)(?:-fast)?\b|\bgemini-4-neon-(?:xhigh|high|medium|low)\b|-fast\b`", "Cursor model slugs (use provider/model option=value)"),
-    (r"\bpoteto-(agent|help|mode)\b|\bsetup-pstack\b", "pstack's old names (use ferret-agent, ferret-help, ferret-mode, setup-ferret-stack)"),
+    (r"\bpoteto-(agent|help|mode)\b|\bsetup-pstack\b", "pstack's old names (use ferret-agent, ferret-help, ferret-mode)"),
     (r"\bOrigin\b|`origin pr|command -v origin|origin pr ", "Cursor's Origin forge (use gh)"),
 ]
 ALLOW_FILES = {"PLAN.md", "UPSTREAM", "LICENSE", "scripts/check-no-cursor.py"}

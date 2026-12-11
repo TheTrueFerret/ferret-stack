@@ -107,7 +107,7 @@ Your pick: a) Hand off to tstack (approved). **Changed 2026-11-22:** keep pstack
 | Panels (arena, interrogate) | Claude Fable 5.2 + GPT-6 Luna (Codex) + Gemini 4 Neon |
 | Checking results | Claude Opus 5.5, high |
 
-Your changes: none, so use the table as is (approved). **Changed 2026-11-23 at your request:** judgment, writing, and checking results run on Gemini 4 Neon, and the panels seat Claude Opus 5.5 instead of Fable 5.2.
+Your changes: none, so use the table as is (approved). **Changed 2026-11-23 at your request:** judgment, writing, and checking results run on Gemini 4 Neon, and the panels seat Claude Opus 5.5 instead of Fable 5.2. **Changed 2026-12-11 at your request:** no model per role and no setup step. Every helper runs on the thread's model, and only the panels seat other vendors.
 
 **D7. How to install?**
 - a) **Symlinks from the repo into `~/.claude/skills` and `~/.codex/skills`
@@ -156,6 +156,6 @@ Your ideas:
 3. Default for work: yes, through `scripts/install.sh --default`. Questions and chat are not routed through the stack yet. The "When this applies" list in `ferret-mode` grows as new domains are added.
 4. Screenshot rule (desktop and phone width for every UI change): added to ferret-mode's non-negotiables, the feature, bug-fix, and visual-parity playbooks, and worker.md.
 5. "Your setup" (Omarchy, dotfiles, projects): private, so not in this repo. It may go in your dotfiles.
-6. Models file: written by running `/setup-ferret-stack`.
+6. Models file: written by running `/setup-ferret-stack`. Removed 2026-12-11, along with the setup skill.
 7. Language: English only.
 8. Rename `poteto-agent` to `ferret-agent` and `poteto-help` to `ferret-help`, so nothing in the stack carries poteto's name. Credit to poteto stays in the README, LICENSE, and UPSTREAM. Done.

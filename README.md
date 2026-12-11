@@ -19,20 +19,17 @@ git clone https://github.com/TheTrueFerret/ferret-stack.git ~/coding-projects/fe
 
 ## get started
 
-Two steps:
-
-1. Run [`/setup-ferret-stack`](./skills/setup-ferret-stack/SKILL.md) in a T3 thread. It reads the models T3 can run and writes `~/.config/ferret-stack/models.md`, one line per role.
-2. Use [`/ferret-mode`](./skills/ferret-mode/SKILL.md) (`$ferret-mode` in Codex) whenever you're doing anything that requires rigor.
+Use [`/ferret-mode`](./skills/ferret-mode/SKILL.md) (`$ferret-mode` in Codex) whenever you're doing anything that requires rigor.
 
 New here? The [guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. Stuck, or unsure which skill fits? Ask [`/ferret-help`](./skills/ferret-help/SKILL.md).
 
-The other skills are situational, and the mode skill uses them for you as needed. Out of the box, code goes to Claude Opus 5.5 at xhigh, prose and judgment to Gemini 4 Neon at xhigh, mechanical edits to Claude Sonnet 5.5, and verification to Gemini 4 Neon at high. No role runs above xhigh. The review and design panels are Claude Opus 5.5, GPT-6 Luna on Codex, and Gemini 4 Neon on Antigravity. No role uses Fable 5.2 by default. Outside a panel, it runs only when you name it or after two Opus 5.5 runs of the same brief fail. [`/setup-ferret-stack`](./skills/setup-ferret-stack/SKILL.md) changes any of it.
+The other skills are situational, and the mode skill uses them for you as needed. There is nothing to configure. Every helper runs on the model of the thread you type in. Only the review and design panels add other vendors: your model plus one each from the others among Claude Opus 5.5, GPT-6 Luna on Codex, and Gemini 4 Neon on Antigravity.
 
 ## how it uses T3
 
 [`skills/ferret-mode/t3.md`](./skills/ferret-mode/t3.md) is the reference every skill follows. In short:
 
-- Helpers start with `delegate_task`, on the model their role names. Their results come back as wake-ups. Nothing polls.
+- Helpers start with `delegate_task`, on the thread's own model, except panel seats. Their results come back as wake-ups. Nothing polls.
 - Panels and parallel attempts each get their own worktree (`isolation: "worktree"`).
 - Work that should come back later or run on a schedule uses `schedule_task`. Waiting on a PR uses `watch_pull_request`.
 - UI is proven with T3's `preview_*` browser tools or Playwright, and CLIs in the shell or `tmux`.
@@ -136,7 +133,6 @@ the full rules and playbooks live in [`skills/ferret-mode/SKILL.md`](./skills/fe
 | [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
 | [`/council`](./skills/council/SKILL.md) | you want three models from three vendors to review your work or give feedback, then you revise until all three are satisfied. scores each round and puts them in the pr. loads when you say "council". |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
-| [`/setup-ferret-stack`](./skills/setup-ferret-stack/SKILL.md) | you want to pick which models Ferret Stack uses per role. detects your models and writes a config rule. |
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 | [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
 | [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
@@ -259,8 +255,6 @@ Ferret Stack doesn't believe in planning. the best spec is code. if you do want 
 `ferret-mode` is my style. you may not want exactly that.
 
 type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through Ferret Stack underneath. you keep Ferret Stack as the base and end up with your own routing skill alongside `ferret-mode`.
-
-models are configurable too. type [`/setup-ferret-stack`](./skills/setup-ferret-stack/SKILL.md). it detects the models you have access to and writes `~/.config/ferret-stack/models.md`, mapping each role (code, judgment, the review panels) to a T3 model. every skill reads it and falls back to sensible defaults when the file is absent, so you override only what you want.
 
 ## license
 

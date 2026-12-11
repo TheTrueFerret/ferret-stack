@@ -1,6 +1,6 @@
 ---
 name: ferret-help
-description: Guides users through Ferret Stack setup, /ferret-mode, and picking the skill, playbook, or principle for a task. Type /ferret-help with a question.
+description: Guides users through installing Ferret Stack, /ferret-mode, and picking the skill, playbook, or principle for a task. Type /ferret-help with a question.
 disable-model-invocation: true
 ---
 
@@ -24,28 +24,21 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `~/.config/ferret-stack/models.md` means `/setup-ferret-stack` hasn't run for this user, so every role uses its default model.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
-
-When the models file is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
-
-- Now: give them `/setup-ferret-stack` to type, and answer their question too.
-- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-ferret-stack`.
 
 ## Get set up
 
 1. Run `scripts/install.sh` from the Ferret Stack repo. It links every skill into `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`, and the agents into `~/.claude/agents`.
-2. Run [`/setup-ferret-stack`](../setup-ferret-stack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes `~/.config/ferret-stack/models.md`. A thread reads the file before its first spawn. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
-3. Start a real task with `/ferret-mode`, a goal, and a check that can pass or fail.
+2. Start a real task with `/ferret-mode`, a goal, and a check that can pass or fail.
 
-Installing changes nothing until the user invokes a skill. Only `/setup-ferret-stack` and `/council` load from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+Installing changes nothing until the user invokes a skill. Only `/council` loads from the user's words. There is no model setup: every helper runs on the chat's model, and only the review panels seat other vendors. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. Ferret Stack spends extra tokens on subagents and review panels. Rerun `/setup-ferret-stack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/ferret-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. Ferret Stack spends extra tokens on subagents and review panels. Helpers run on the chat's model, so a chat on a cheaper model makes them cheaper too. Fewer arena candidates run fewer subagents. Save `/ferret-mode` for work that needs rigor.
 
 Ferret Stack runs in T3 Code, in Claude and Codex threads. [`t3.md`](../ferret-mode/t3.md) names the T3 tool for each step, and a step that needs a tool the session lacks is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/ferret-mode`, `/how`, and `/teach`, spawn agents through T3's `delegate_task`, some with per-role models, so those parts may not work there.
+Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/ferret-mode`, `/how`, and `/teach`, spawn agents through T3's `delegate_task`, so those parts may not work there.
 
 ## Start a task with `/ferret-mode`
 
@@ -88,7 +81,6 @@ The default answer is `/ferret-mode`, which runs most of the others when its ste
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick a model for each role and a reasoning budget | [`/setup-ferret-stack`](../setup-ferret-stack/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
@@ -135,9 +127,8 @@ Principles are one-rule skills that `/ferret-mode` reads and cites in its replie
 |---|---|
 | The mode stopped applying after a few turns | It fades as the chat moves on. Start each task with `/ferret-mode`, or type it again. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | A thread reads the models file before its first spawn. Start a new thread, or tell this one to read the file again. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | Only `/setup-ferret-stack` and `/council` load from the user's words. The others load when the user types them or when `/ferret-mode` runs them, and it doesn't run every skill. |
+| A skill didn't load on its own | Only `/council` loads from the user's words. The others load when the user types them or when `/ferret-mode` runs them, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own worktree, with `isolation: "worktree"` on `delegate_task`. |
 | An overnight run moved but finished nothing | An unattended run needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
