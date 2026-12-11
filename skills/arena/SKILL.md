@@ -16,7 +16,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.config/ferret-stack/models.md`, by default `claudeAgent/claude-opus-5-5 effort=high`, `codex/gpt-6-luna reasoningEffort=high`, and `antigravity/gemini-4-neon thought_level=xhigh`. An `auto` or `inherit-parent` entry is the parent model, so omit `target`. Check each runner against `orchestrator_capabilities`. If a provider is disabled or `delegate_task` rejects a target, use the nearest listed model of the same family or drop the seat, keep at least two runners from different vendors, and say so. Families go by model id prefix, and the longest match wins: `claude-fable-*`, `claude-*`, `gemini-*`, and `gpt-*`. Any other model's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Panel seats keep the reasoning level in their line or default.
+3. Seat the panel from t3.md, Models. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
 4. Give each candidate its own output location, per the **separate-before-serializing-shared-state** principle skill. For anything in a git repo, that is `isolation: "worktree"`, and the candidate commits on its own branch (t3.md, Worktrees). Otherwise it is `/tmp/arena-<slug>/candidate-<n>/` with `isolation: "shared"`.
 
 ## Phase B: Fan out
@@ -27,7 +27,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one read-only judge (`delegate_task`, `role: "review"`, a brief that says read-only) from the `arena cross-judge pool` line in `~/.config/ferret-stack/models.md`, by default `codex/gpt-6-luna reasoningEffort=high`, `antigravity/gemini-4-neon thought_level=xhigh`, `claudeAgent/claude-opus-5-5 effort=high`. The judge is never from the parent's vendor. Vendor comes from the model id (t3.md, Models), and Fable counts as Claude for that check, so use the first entry from another vendor. Your own model is in `orchestrator_capabilities` as the inherited model. An `auto` or `inherit-parent` entry is the parent model, so it never judges. If `delegate_task` rejects a target, use the nearest listed model of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one read-only judge (`delegate_task`, `role: "review"`, a brief that says read-only) on the first seat in t3.md's Models list from a vendor other than yours. If it cannot start, take the next such seat, or skip the judge and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

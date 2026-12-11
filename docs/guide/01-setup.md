@@ -1,6 +1,6 @@
 # Set up Ferret Stack
 
-In this page you install the skills, pick which models Ferret Stack uses, and run your first task. Setup is one script plus a short conversation.
+In this page you install the skills and run your first task. Setup is one script.
 
 ## Install the skills
 
@@ -15,43 +15,28 @@ The script links every skill into `~/.claude/skills`, `~/.codex/skills`, and `~/
 
 Because the skills are links, a `git pull` in the repository updates them everywhere at once.
 
-## Pick your models
+## Models
 
-Open a T3 thread and run:
+There is nothing to pick. Every helper runs on the model of the thread you type in, so choose that model and Ferret Stack follows it. A model you name in a prompt wins.
 
-```text
-/setup-ferret-stack
-```
-
-[`/setup-ferret-stack`](../../skills/setup-ferret-stack/SKILL.md) reads `orchestrator_capabilities` to see which providers and models your T3 Code can run, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.config/ferret-stack/models.md`, a small file every Ferret Stack skill reads before it starts a helper. Each line is one role, in the form `provider/model option=value`, such as `claudeAgent/claude-opus-5-5 effort=xhigh`.
-
-The defaults are the same as the `large` budget. Code runs on Claude Opus 5.5 at `xhigh` effort. Prose and judgment run on Gemini 4 Neon at `xhigh`. Mechanical edits run on Claude Sonnet 5.5. Verification and swarm workers run on Gemini 4 Neon at `high`. The review panels for `/arena` and `/interrogate` seat three vendors: Claude Opus 5.5, GPT-6 Luna on Codex, and Gemini 4 Neon on Antigravity. No role runs above `xhigh`. No role uses Fable 5.2 by default. Outside a review panel, it runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
+The review panels for `/arena`, `/interrogate`, and `/council` are the one exception, because their point is more than one vendor. They seat your model plus one each from the other vendors among Claude Opus 5.5, GPT-6 Luna on Codex, and Gemini 4 Neon on Antigravity.
 
 A provider can be enabled and still fail to start, for example when you haven't signed in to it. Ferret Stack retries that seat once. If it fails again, Ferret Stack drops the provider for the rest of the session, tells you which one and why, and keeps at least two vendors on every panel. Signing in is yours to do.
 
-You only override what you care about. A role with no line in the file keeps the skill's default. To restore a default, delete that role's line. A rerun of `/setup-ferret-stack` keeps any role whose model differs from the default. When a default changes, a file written before the change still pins the old default until you run `/setup-ferret-stack` again. That run replaces the old defaults it recognizes, tells you which, and keeps your other choices. To drop a pin it does not recognize, delete that role's line or the file first.
+## Add a verification skill
 
-You might be wondering what happens if you'd rather not pick. Set a role to `inherit-parent` or `auto` and Ferret Stack starts that helper with no model target, so it runs on the model of the thread you typed in. Both values mean the same thing, and neither is a model name. For a panel role the value is a list, and one helper runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
+Give agents a way to prove app behavior in your project. Run [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md). It writes `.claude/skills/verify-<app>/`, with a link at `.agents/skills/verify-<app>` so Codex threads find it too. It's a project-local skill that teaches agents to drive your app the way a user does, and it proves the skill works once before handing it over. [Verify and ship](./06-verify-and-ship.md#create-a-project-verification-skill) covers it in depth.
 
-## Accept the verification offers, or don't
+If you're new to Ferret Stack, do this first. An agent that can check its own work keeps going until the check passes. An agent that can't hands every result back to you to check by hand. Of everything in this guide, the verification skill pays off the most.
 
-At the end of setup, `/setup-ferret-stack` looks for a way to prove app behavior in your project, either a `verify-*` skill or an existing harness. If it finds neither, it offers once to generate one with [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md).
-
-Say yes and it writes `.claude/skills/verify-<app>/`, with a link at `.agents/skills/verify-<app>` so Codex threads find it too. It's a project-local skill that teaches agents to drive your app the way a user does. It proves the skill works once before handing it over. Say no and setup moves on. You can run `/create-verification-skill` yourself any time. [Verify and ship](./06-verify-and-ship.md#create-a-project-verification-skill) covers it in depth.
-
-If you're new to Ferret Stack, say yes. An agent that can check its own work keeps going until the check passes. An agent that can't hands every result back to you to check by hand. Of everything in this guide, the verification skill pays off the most.
-
-Then setup offers once to generate a formal verification skill with [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md), unless the project already has one. Tests check the cases someone thought to write. A formal verification skill checks one key property of your code, such as "a job never runs twice at once", in every case within a stated scope. Say yes when your code has concurrency, retries, a state machine, or a parser, where a bug is costly and tests rarely reach the case that breaks. Otherwise say no, and run it later if that changes. [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers it.
-
-After setup, start a new thread. Ferret Stack reads the models file once per session, before its first helper.
+When your code has concurrency, retries, a state machine, or a parser, also run [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md). Tests check the cases someone thought to write. A formal verification skill checks one key property of your code, such as "a job never runs twice at once", in every case within a stated scope. [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers it.
 
 ## Keep the cost in check
 
 Ferret Stack spends extra tokens on helpers and review panels. That's the price of the rigor. To spend fewer:
 
-- Rerun `/setup-ferret-stack` and pick a smaller reasoning budget or cheaper models. A strong model in the thread you type in with cheaper, faster models in the code roles is a good split.
-- Set a role to `auto` or `inherit-parent` so it runs on the thread's own model.
-- Shorten a panel list. Each entry runs one helper.
+- Run the thread on a cheaper model. Every helper follows it.
+- Ask `/arena` for fewer candidates when a decision is cheap to change.
 - Save `/ferret-mode` for work that needs rigor. A small, obvious edit doesn't.
 
 ## Run your first task

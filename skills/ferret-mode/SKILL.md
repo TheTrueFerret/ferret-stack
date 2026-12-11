@@ -108,9 +108,7 @@ Delegate when it pays: the work splits into independent pieces big enough to run
 
 A child that writes code for a PR or runs a playbook starts as a `ferret-agent`, so it works to this file's bar. Other children get a plain brief. t3.md shows both. Routed workflow skills (`arena`, `interrogate`, `swarm`) set their own briefs.
 
-Each child runs on its role's model (t3.md, Models), at the effort the job needs: the role's level for hard work, lower for routine work. No child runs above xhigh, and fast mode stays off unless the user asks. These two limits cap the spend.
-
-**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+Leave out `target`, so every child runs on your model. Only a panel seats other vendors, per t3.md, Models.
 
 You own every child's work. Review its diff and write your own summary. A second opinion is the same prompt on another vendor's model.
 

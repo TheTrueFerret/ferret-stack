@@ -6,7 +6,7 @@ Ferret Stack works best when you stop micromanaging the agent. You describe what
 
 Here's what you'll learn:
 
-1. [Set up Ferret Stack](./01-setup.md). Install the skills and pick your models.
+1. [Set up Ferret Stack](./01-setup.md). Install the skills and run your first task.
 2. [Route work through `/ferret-mode`](./02-ferret-mode.md). Give it a goal and watch it pick a playbook.
 3. [Understand the code](./03-understand.md). A read-only investigation, then `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
 4. [Design the change](./04-design.md). `/architect`, `/arena`, `/swarm`, `/interrogate`, prototypes, and plans before code locks in a shape.
