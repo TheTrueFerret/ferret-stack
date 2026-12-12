@@ -141,7 +141,7 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /ferret-mode babysit this pr. get it green.
 ```
 
-Babysit watches the PR with T3's `watch_pull_request` and ends its turn. T3 wakes the thread when a check fails, a comment lands, or a conflict appears, so nothing polls. It takes blockers in order: conflicts, then review threads, then CI. It never rebases or force-pushes. A conflict or a stale base comes back to you with the branch that needs the rebase. The comment triage is skeptical, because humans and review bots such as CodeRabbit or Copilot review file real catches and noise in the same list. A bot comment is triaged like any other review comment. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers without starting the loop:
+Babysit watches the PR with T3's `watch_pull_request` and ends its turn. T3 wakes the thread when checks fail or pass, a comment lands, or a conflict appears, so nothing polls. It takes blockers in order: conflicts, then review threads, then CI. It never rebases or force-pushes. A conflict or a stale base comes back to you with the branch that needs the rebase. The comment triage is skeptical, because humans and review bots such as CodeRabbit or Copilot review file real catches and noise in the same list. A bot comment is triaged like any other review comment. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers without starting the loop:
 
 ```text
 /ferret-mode check on pr 123. anything outstanding?
