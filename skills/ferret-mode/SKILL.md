@@ -23,7 +23,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Before you start or 
 
 - The change does what was asked, at the scope asked. The diff holds only what the change needs (Laziness Protocol). Cut the comments `scripts/open-pr.sh` lists unless they state a constraint the code cannot show.
 - It works on the real surface, driven as a user would: a UI through T3's `preview_*` tools or Playwright, a CLI or TUI in the shell or `tmux`, a bug's own repro now passing. Unit tests show branch behavior, not that the bug is gone, and an inconclusive or wrong-surface check is not a pass.
-- A browser app runs on localhost in T3's preview pane (t3.md, Live preview), so the operator can try it.
+- When you ask to ship, a live demo of the whole project runs in T3 with every open PR of the task applied (t3.md, Live demo), so the operator can try it from any device.
 - A changed screen (a page, a component, styling, on-screen text) has screenshots of every screen or state you touched, at desktop and at phone width, plus any dialog, empty state, or error you changed. Embed each in the reply as `![what it shows](/absolute/path.png)`, with one line saying what it shows. If you cannot get one (it needs a sign-in you lack, or the app will not run), say so plainly and say what you did instead, such as a throwaway preview page with made-up data. Delete throwaway pages before committing.
 - A number you measured passed the **benchmark-checklist** before you report it.
 
@@ -39,7 +39,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Before you start or 
 
 Work through the rounds on your own. Once **Opening a PR** has opened every PR, stop and ask once, with the result in front of the user.
 
-1. Show it. The app runs in the preview pane, the screenshots and each PR's link and head commit are in the reply, and one line per round says what changed.
+1. Show it. The live demo runs with every open PR applied (t3.md, Live demo), the screenshots and each PR's link and head commit are in the reply, and one line per round says what changed.
 2. Ask in plain text as the last lines of the reply, then end your turn. Do not use `AskUserQuestion` or another question tool here, because in T3 its dialog covers the chat before the user can try the app. Offer "Ship it" (merge the PRs), "Change something", and "Stop here" (leave them open). Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
 3. The user's next message is the answer. "Ship it" merges every PR you showed, at the head you showed, and covers any deploy the merge sets off. It needs no verdicts from the Shipping playbook, because the user tried the result. Wait for running checks with `watch_pull_request` and `until: "merged"`, and treat a failing check as a change request. Then merge each PR with `pull_request_merge` and `expectedHeadSha`, or a whole stack with one call on its top PR and `stack: true`. Read each PR back as merged. A change request reruns the build with the answer in the brief, updates the PRs, then asks again. It is not a new task.
 
