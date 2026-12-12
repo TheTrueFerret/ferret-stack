@@ -19,7 +19,7 @@ Now the agent has three checks it can run, not a mood to satisfy. When the reply
 Match the check to the change:
 
 - A CLI change runs the real command in the shell, or in `tmux` for an interactive TUI.
-- A UI change walks the changed flow in the running app, with T3's `preview_*` browser tools or Playwright. The agent leaves the app running in T3's preview pane and asks for your feedback before it opens the PR, so you can click through it yourself from any device. When it must match a reference pixel for pixel, the [Visual parity playbook](../../skills/ferret-mode/playbooks/visual-parity.md) diffs screenshots against a frozen baseline instead of judging by eye.
+- A UI change walks the changed flow in the running app, with T3's `preview_*` browser tools or Playwright. The agent opens the PR, leaves the app running in T3's preview pane, and asks for your feedback, so you can click through it yourself from any device. "Ship it" merges the PR. When it must match a reference pixel for pixel, the [Visual parity playbook](../../skills/ferret-mode/playbooks/visual-parity.md) diffs screenshots against a frozen baseline instead of judging by eye.
 - A parser or migration replays a saved input.
 - A perf change compares before and after profiles.
 - A storage change reads back the written value.

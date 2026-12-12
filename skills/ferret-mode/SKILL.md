@@ -33,15 +33,15 @@ Bundled skills live at `../<name>/SKILL.md` from this file. Before you start or 
 - **Every agent you start** gets `Read <path>/worker.md before anything else.` as the first line of its kickoff, with `<path>` the absolute path of this folder, because the operator's rules reach another agent no other way (t3.md, Starting agents).
 - **Pause for irreversible writes**: force-push to a shared branch, deploys, data deletion, and messages to customers or anyone outside the run. Everything reversible proceeds without asking, including team chat, ticket updates, and kicking off evals. "Don't stop", "going to bed", "run until done", or "be fully autonomous" means keep going, and these pauses still hold.
 - **Settle a fork by running something** (`playbooks/prototype.md`) rather than asking. Ask only about a product or preference call no run can settle.
-- **Before Opening a PR**, run the Feedback loop below.
+- **Open the PRs before you ask to ship**, then run the Feedback loop below, because "Ship it" merges them.
 
 ## Feedback loop
 
-Work through the rounds on your own. Before **Opening a PR**, stop and ask once, with the result in front of the user.
+Work through the rounds on your own. Once **Opening a PR** has opened every PR, stop and ask once, with the result in front of the user.
 
-1. Show it. The app runs in the preview pane, the screenshots are in the reply, and one line per round says what changed.
-2. Ask in plain text as the last lines of the reply, then end your turn. Do not use `AskUserQuestion` or another question tool here, because in T3 its dialog covers the chat before the user can try the app. Offer "Ship it", "Change something", and "Stop here". Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
-3. The user's next message is the answer. "Ship it" runs **Opening a PR**. A change request reruns the build with the answer in the brief, then asks again. It is not a new task.
+1. Show it. The app runs in the preview pane, the screenshots and each PR's link and head commit are in the reply, and one line per round says what changed.
+2. Ask in plain text as the last lines of the reply, then end your turn. Do not use `AskUserQuestion` or another question tool here, because in T3 its dialog covers the chat before the user can try the app. Offer "Ship it" (merge the PRs), "Change something", and "Stop here" (leave them open). Add a second question for a call you made with low confidence, such as a layout or a name, with your pick first.
+3. The user's next message is the answer. "Ship it" merges every PR you showed, at the head you showed, and covers any deploy the merge sets off. It needs no verdicts from the Shipping playbook, because the user tried the result. Wait for running checks with `watch_pull_request` and `until: "merged"`, and treat a failing check as a change request. Then merge each PR with `pull_request_merge` and `expectedHeadSha`, or a whole stack with one call on its top PR and `stack: true`. Read each PR back as merged. A change request reruns the build with the answer in the brief, updates the PRs, then asks again. It is not a new task.
 
 Skip the ask in an unattended run (a session override above, or the Autonomous run and Autopilot playbooks) and as a child (worker.md). Then end the report with the questions you would have asked, and keep going.
 
@@ -116,6 +116,6 @@ You own every child's work. Review its diff and write your own summary. A second
 
 ## Playbooks
 
-Match the task to a playbook and open it at `playbooks/<title>.md`, with the title in kebab case. A small, obvious edit (a typo, a wording fix, a one-line change) needs no playbook: make it, prove it, and go through the Feedback loop to Opening a PR. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open it at `playbooks/<title>.md`, with the title in kebab case. A small, obvious edit (a typo, a wording fix, a one-line change) needs no playbook: make it, prove it, open the PR, and ask through the Feedback loop. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

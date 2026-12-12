@@ -33,7 +33,7 @@ The other skills are situational, and the mode skill uses them for you as needed
 - Panels and parallel attempts each get their own worktree (`isolation: "worktree"`).
 - Work that should come back later or run on a schedule uses `schedule_task`. Waiting on a PR uses `watch_pull_request`.
 - UI is proven with T3's `preview_*` browser tools or Playwright, and CLIs in the shell or `tmux`.
-- A browser app runs on localhost in T3's preview pane, which you can open from any device that reaches T3. Before a PR opens, the agent asks for your feedback there and waits for your go.
+- A browser app runs on localhost in T3's preview pane, which you can open from any device that reaches T3. Once the PRs are open, the agent asks for your feedback there. "Ship it" merges them.
 - `python3 scripts/check-no-cursor.py` fails if a Cursor name or mechanic creeps back in.
 - `python3 scripts/check-skills.py` fails if a skill loses its frontmatter or a link points at a missing file. CI runs both checks on every push and PR.
 
