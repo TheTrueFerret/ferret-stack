@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Checks a PR's title and body, shows what the diff touches and the comments it adds, then opens the PR ready for review.
+# Checks a PR's title and body, shows what the diff touches and the comments it adds, then pushes the branch and opens the PR ready for review.
 # Usage: open-pr.sh --title "<type(scope): subject>" --body-file <file> [--base <branch>] [--check]
-#   --check  run the checks and print the diff summary, but do not open the PR
+#   --check  run the checks and print the diff summary, but do not push or open the PR
 # Title: `type(scope): subject`, the scope optional.
 # Body: at most 40 lines. Its `##` headings come from this list, in this order, and none is empty:
 #   Why, What changed, Scope, Tradeoffs, Blast Radius, Verification
@@ -42,15 +42,23 @@ done < "$body"
 ((filled)) || problem "## $heading is empty; drop it"
 ((last >= 0)) || problem "body has none of the headings: ${order[*]}"
 
-if [[ -z "$base" ]]; then
-  base=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)
-  base=${base#origin/}
-  [[ -n "$base" ]] || base=main
-fi
-range="$base...HEAD"
-git rev-parse --verify --quiet "$base" >/dev/null || range="origin/$base...HEAD"
+trunk=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)
+trunk=${trunk#origin/}
+trunk=${trunk:-main}
+base=${base:-$trunk}
+branch=$(git symbolic-ref --quiet --short HEAD || true)
+[[ -n "$branch" && "$branch" != "$trunk" && "$branch" != "$base" ]] \
+  || problem "open the PR from its own branch, not ${branch:-a detached HEAD}"
 
-echo "Files changed against $base, by top-level folder (one topic per PR):"
+# GitHub diffs against the remote base, and a local branch of that name can be stale.
+against="origin/$base"
+if ! git fetch --quiet origin "+refs/heads/$base:refs/remotes/origin/$base" 2>/dev/null; then
+  git rev-parse --verify --quiet "$against" >/dev/null || against="$base"
+  echo "note: could not fetch $base from origin, so this compares against $against, which may be stale" >&2
+fi
+range="$against...HEAD"
+
+echo "Files changed against $against, by top-level folder (one topic per PR):"
 git diff --name-only "$range" | awk -F/ '{print (NF > 1 ? $1 "/" : $0)}' | sort | uniq -c
 added=$(git diff -U0 "$range" -- . ':(exclude)*.md' \
   | grep -E '^\+[[:space:]]*(#[^!]|//|/\*|\*[[:space:]]|<!--|--[[:space:]])' | grep -v '^+++' || true)
@@ -61,4 +69,5 @@ fi
 
 ((fail == 0)) || exit 1
 [[ -z "$check" ]] || { echo "checks passed"; exit 0; }
+git push --quiet --set-upstream origin HEAD
 gh pr create --title "$title" --body-file "$body" --base "$base"
