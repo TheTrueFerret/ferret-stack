@@ -33,7 +33,7 @@ The other skills are situational, and the mode skill uses them for you as needed
 - Panels and parallel attempts each get their own worktree (`isolation: "worktree"`).
 - Work that should come back later or run on a schedule uses `schedule_task`. Waiting on a PR uses `watch_pull_request`.
 - UI is proven with T3's `preview_*` browser tools or Playwright, and CLIs in the shell or `tmux`.
-- Once the PRs are open, the agent runs a live demo of the whole project with all of them applied, and asks for your feedback there. A browser app runs in T3's preview pane, and a CLI runs in a `tmux` session that you attach to from T3's terminal, so you can try either from any device that reaches T3. "Ship it" merges the PRs.
+- Once the PRs are open, the agent runs a live demo of the whole project with all of them applied, and asks for your feedback there. A browser app runs in T3's preview pane. A desktop app runs there too, on a hidden screen with a throwaway home ([`desktop-demo.py`](./skills/ferret-mode/scripts/desktop-demo.py)), so it never opens on your real desktop. A CLI runs in a `tmux` session that you attach to from T3's terminal. You can try each from any device that reaches T3. "Ship it" merges the PRs.
 - `python3 scripts/check-no-cursor.py` fails if a Cursor name or mechanic creeps back in.
 - `python3 scripts/check-skills.py` fails if a skill loses its frontmatter or a link points at a missing file. CI runs both checks on every push and PR.
 

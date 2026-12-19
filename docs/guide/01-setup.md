@@ -15,6 +15,10 @@ The script links every skill into `~/.claude/skills`, `~/.codex/skills`, and `~/
 
 Because the skills are links, a `git pull` in the repository updates them everywhere at once.
 
+## Desktop app demos
+
+Skip this if you don't build desktop apps. Before an agent asks you to ship, it runs a live demo of your project. For a desktop app, such as one built with Electron or GTK, it uses a hidden screen on the T3 machine and shows it in T3's preview pane. That needs Linux with `sway` and `wayvnc`. On Arch, run `sudo pacman -S sway wayvnc`.
+
 ## Models
 
 There is nothing to pick. Every helper runs on the model of the thread you type in, so choose that model and Ferret Stack follows it. A model you name in a prompt wins.
